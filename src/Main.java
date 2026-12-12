@@ -26,12 +26,12 @@ public class Main {
             System.out.print(": ");
             int choice = Integer.parseInt(in.nextLine());
             switch(choice){
-                case 1 -> addItem();
-                case 2 -> registerMember();
-                case 3 -> displayItems();
-                case 4 -> displayMembers();
-                case 5 -> borrowItem();
-                case 6 -> returnItem();
+//                case 1 -> addItem();
+//                case 2 -> registerMember();
+//                case 3 -> displayItems();
+//                case 4 -> displayMembers();
+//                case 5 -> borrowItem();
+//                case 6 -> returnItem();
                 case 0 -> {
                     exit();
                     break menu;
