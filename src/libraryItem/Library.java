@@ -57,6 +57,7 @@ public class Library {
         for (int i = 0; i < itemsCount; i++) {
             if (items[i].getCatalogueId() == id) {
                 matchItemIndex = i;
+                break;
             }
         }
         if (matchItemIndex == -1) {
@@ -72,6 +73,7 @@ public class Library {
         for (int i = 0; i < membersCount; i++) {
             if (members[i].getMembershipId() == id) {
                 matchMemberIndex = i;
+                break;
             }
         }
         if (matchMemberIndex == -1) {
@@ -84,21 +86,28 @@ public class Library {
 
     public boolean borrowItem(int memberId, int itemId){
         int matchMemberIndex=-1;
-        if(memberId==0 || itemId==0){
+        int matchItemIndex=-1;
+
+        //both numbers valid
+        if(memberId<=0 || itemId<=0){
+            System.out.println("Invalid memberId/itemId.");
             return false;
         }
+        //get item index
         for(int i=0; i<itemsCount; i++) {
-            if (items[i].getCatalogueId() != itemId) {
-                System.out.println("Item Not found.");
-                return false;
+            if (items[i].getCatalogueId() == itemId) {
+                matchItemIndex=i;
             }
         }
+        //get member index
         for(int i=0; i<membersCount; i++) {
             if (members[i].getMembershipId() == memberId) {
                 matchMemberIndex = i;
             }
         }
+        //memberId exist
         if(matchMemberIndex!=-1) {
+            //member can borrow
             if(!members[matchMemberIndex].canBorrow()){
                 System.out.println("Can't borrow.");
                 return false;
@@ -107,24 +116,81 @@ public class Library {
             System.out.println("Member not found.");
             return false;
         }
+        // item exist
+        if(matchItemIndex==-1){
+            System.out.println("Item Not found.");
+            return false;
+        }
+        // item available
+        if(!items[matchItemIndex].isAvailable()){
+            System.out.println("Item isn't available.");
+            return false;
+        }
 
+        if(items[matchItemIndex].borrowBy(memberId)){
+            members[matchMemberIndex].addBorrowed();
+            return true;
+        }
+        return false;
+    }
 
+    public double returnItem(int memberId, int itemId, int daysLate){
+        int matchItemIndex=-1;
+        int matchMemberIndex=-1;
 
+        if(memberId<=0 || itemId<=0){
+            System.out.println("Invalid memberId/itemId.");
+            return -1;
+        }
+        if(daysLate<0){
+            System.out.println("Invalid number of days.");
+            return -1;
+        }
+        //get item index
+        for(int i=0; i<itemsCount; i++) {
+            if (items[i].getCatalogueId() == itemId) {
+                matchItemIndex=i;
+            }
+        }
+        //get member index
+        for(int i=0; i<membersCount; i++) {
+            if (members[i].getMembershipId() == memberId) {
+                matchMemberIndex = i;
+            }
+        }
+        if(matchItemIndex==-1){
+            System.out.println("Item Not found.");
+            return -1;
+        }
+        if(matchMemberIndex==-1) {
+            System.out.println("Member not found.");
+            return -1;
+        }
+        if(!items[matchItemIndex].returnBy(memberId)){
+            System.out.println("Item not borrowed by this member.");
+            return -1;
+        }
 
-
-
-
-
-
+        members[matchMemberIndex].removeBorrowed();
+        return items[matchItemIndex].calcLateFee(daysLate);
     }
 
 
+    public void displayItem(){
+        if(itemsCount==0){
+            System.out.println("There are no items");
+        }
+        for(int i=0; i<itemsCount; i++){
+            System.out.println(items[i].getSummary());
+        }
+    }
 
-
-
-
-
-
-
-
+    public void displayMember(){
+        if(membersCount==0){
+            System.out.println("There are no members");
+        }
+        for(int i=0; i<membersCount; i++) {
+            System.out.println(members[i].getSummary());
+        }
+    }
 }
