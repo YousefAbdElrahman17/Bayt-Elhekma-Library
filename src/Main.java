@@ -37,8 +37,8 @@ public class Main {
                 case 2 -> registerMember(library);
                 case 3 -> displayItems(library);
                 case 4 -> displayMembers(library);
-//                case 5 -> borrowItem();
-//                case 6 -> returnItem();
+                case 5 -> borrowItem(library);
+                case 6 -> returnItem(library);
                 case 0 -> {
                     exit();
                     break menu;
@@ -224,12 +224,68 @@ public class Main {
         library.displayMember();
     }
 
-    public static void borrowItem(int memberId, int itemId){
+    public static boolean borrowItem(Library library){
 
+        int memberId;
+        int itemId;
+
+        do{
+            System.out.print("MemberId: ");
+            memberId=Integer.parseInt(in.nextLine());
+            if(memberId>0){
+                break;
+            }else {
+                System.out.println("ID must be positive number.");
+            }
+        }while (true);
+        do{
+            System.out.print("ItemId: ");
+            itemId=Integer.parseInt(in.nextLine());
+            if(itemId>0){
+                break;
+            }else {
+                System.out.println("ID must be positive number.");
+            }
+        }while (true);
+
+        return library.borrowItem(memberId,itemId);
     }
 
-    public static void returnItem(int memberId, int itemId, int daysLate){
+    public static double returnItem(Library library){
 
+        int memberId;
+        int itemId;
+        int daysLate;
+
+        do{
+            System.out.print("MemberId: ");
+            memberId=Integer.parseInt(in.nextLine());
+            if(memberId>0){
+                break;
+            }else {
+                System.out.println("ID must be positive number.");
+            }
+        }while (true);
+        do{
+            System.out.print("ItemId: ");
+            itemId=Integer.parseInt(in.nextLine());
+            if(itemId>0){
+                break;
+            }else {
+                System.out.println("ID must be positive number.");
+            }
+        }while (true);
+        do{
+            System.out.print("DaysLate: ");
+            daysLate=Integer.parseInt(in.nextLine());
+            if(daysLate>=0){
+                break;
+            }else {
+                System.out.println("DaysLate mustn't be negative number.");
+            }
+        }while (true);
+
+        return library.returnItem(memberId,itemId,daysLate);
     }
 
     public static void exit(){
