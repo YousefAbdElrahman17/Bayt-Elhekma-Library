@@ -2,6 +2,7 @@ import libraryItem.*;
 import member.Member;
 import member.Student;
 import member.Teacher;
+import static helper.HelperMethods.*;
 
 import java.util.Scanner;
 
@@ -31,7 +32,7 @@ public class Main {
                         ===================================
                         """);
             System.out.print(": ");
-            int choice = Integer.parseInt(in.nextLine());
+            int choice = readInt(in);
             switch(choice){
                 case 1 -> addItem(library);
                 case 2 -> registerMember(library);
@@ -58,7 +59,7 @@ public class Main {
                 """);
         do{
         System.out.print("choose item by number: ");
-        choice = Integer.parseInt(in.nextLine());
+        choice = readInt(in);
             if(choice>3 || choice<1){
                 System.out.println("Invalid option.");
             }
@@ -75,7 +76,7 @@ public class Main {
         // validate is very hard without try/catch
         do{
             System.out.print("Id: ");
-            catalogueId=Integer.parseInt(in.nextLine());
+            catalogueId=readInt(in);
             if(catalogueId>0){
                 break;
             }else {
@@ -83,36 +84,20 @@ public class Main {
             }
         }while (true);
 
-        do{
             System.out.print("Title: ");
-            title=in.nextLine();
-            if(title!=null && !title.isBlank()){
-                break;
-            }else {
-                System.out.println("Can't be blank.");
-            }
-        }while (true);
-
-        //System.out.print("Extra detail: ");
+            title=readNonBlank(in);
 
         switch (choice) {
             case 1 -> {
-                do {
-                    System.out.print("Author: ");
-                    author = in.nextLine();
-                    if (author != null && !author.isBlank()) {
-                        break;
-                    } else {
-                        System.out.println("Can't be blank.");
-                    }
-                } while (true);
+                System.out.print("Author: ");
+                author = readNonBlank(in);
                 Book book = new Book(catalogueId, title, author);
                 return library.addItem(book);
             }
             case 2 -> {
                 do {
                     System.out.print("Issue: ");
-                    issue = Integer.parseInt(in.nextLine());
+                    issue = readInt(in);
                     if (issue > 0) {
                         break;
                     } else {
@@ -125,7 +110,7 @@ public class Main {
             case 3 -> {
                 do {
                     System.out.print("Duration: ");
-                    duration = Double.parseDouble(in.nextLine());
+                    duration = readDouble(in);
                     if (duration > 0) {
                         break;
                     } else {
@@ -149,7 +134,7 @@ public class Main {
                 """);
         do{
             System.out.print("choose item by number: ");
-            choice = Integer.parseInt(in.nextLine());
+            choice = readInt(in);
             if(choice>2 || choice<1){
                 System.out.println("Invalid option.");
             }
@@ -164,7 +149,7 @@ public class Main {
 
         do{
             System.out.print("Id: ");
-            memberId=Integer.parseInt(in.nextLine());
+            memberId=readInt(in);
             if(memberId>0){
                 break;
             }else {
@@ -172,33 +157,20 @@ public class Main {
             }
         }while (true);
 
-        do{
             System.out.print("Name: ");
-            name=in.nextLine();
-            if(name!=null && !name.isBlank()){
-                break;
-            }else {
-                System.out.println("Can't be blank.");
-            }
-        }while (true);
-        switch (choice) {
+            name=readNonBlank(in);
+
+            switch (choice) {
             case 1 -> {
-                do {
-                    System.out.print("Department: ");
-                    department = in.nextLine();
-                    if (department != null && !department.isBlank()) {
-                        break;
-                    } else {
-                        System.out.println("Can't be blank.");
-                    }
-                } while (true);
+                System.out.print("Department: ");
+                department = readNonBlank(in);
                 Teacher teacher = new Teacher(memberId, name, department);
                 return library.registerMember(teacher);
             }
             case 2 -> {
                 do {
                     System.out.print("Grade: ");
-                    grade = Integer.parseInt(in.nextLine());
+                    grade = readInt(in);
                     if (grade>1 && grade<=12) {
                         break;
                     } else {
@@ -231,7 +203,7 @@ public class Main {
 
         do{
             System.out.print("MemberId: ");
-            memberId=Integer.parseInt(in.nextLine());
+            memberId=readInt(in);
             if(memberId>0){
                 break;
             }else {
@@ -240,7 +212,7 @@ public class Main {
         }while (true);
         do{
             System.out.print("ItemId: ");
-            itemId=Integer.parseInt(in.nextLine());
+            itemId=readInt(in);
             if(itemId>0){
                 break;
             }else {
@@ -259,7 +231,7 @@ public class Main {
 
         do{
             System.out.print("MemberId: ");
-            memberId=Integer.parseInt(in.nextLine());
+            memberId=readInt(in);
             if(memberId>0){
                 break;
             }else {
@@ -268,7 +240,7 @@ public class Main {
         }while (true);
         do{
             System.out.print("ItemId: ");
-            itemId=Integer.parseInt(in.nextLine());
+            itemId=readInt(in);
             if(itemId>0){
                 break;
             }else {
@@ -277,7 +249,7 @@ public class Main {
         }while (true);
         do{
             System.out.print("DaysLate: ");
-            daysLate=Integer.parseInt(in.nextLine());
+            daysLate=readInt(in);
             if(daysLate>=0){
                 break;
             }else {
