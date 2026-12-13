@@ -10,37 +10,37 @@ public class HelperMethods {
     static Scanner inStatic = new Scanner(System.in);
 
     // ============== Main - menu =================
-    public static void addItem(LibraryItem item){
-
-    }
-
-    public static void registerMember(Member member){
-
-    }
-
-    public static void displayItems(LibraryItem items){
-
-    }
-
-    public static void displayMembers(Member member){
-
-    }
-
-    public static void borrowItem(int memberId, int itemId){
-
-    }
-
-    public static void returnItem(int memberId, int itemId, int daysLate){
-
-    }
-
-    public static void exit(){
-        System.out.println("Goodbye!");
-    }
-
-    public static void chooseDefault(){
-        System.out.println("Invalid option.");
-    }
+//    public static void addItem(LibraryItem item){
+//
+//    }
+//
+//    public static void registerMember(Member member){
+//
+//    }
+//
+//    public static void displayItems(LibraryItem items){
+//
+//    }
+//
+//    public static void displayMembers(Member member){
+//
+//    }
+//
+//    public static void borrowItem(int memberId, int itemId){
+//
+//    }
+//
+//    public static void returnItem(int memberId, int itemId, int daysLate){
+//
+//    }
+//
+//    public static void exit(){
+//        System.out.println("Goodbye!");
+//    }
+//
+//    public static void chooseDefault(){
+//        System.out.println("Invalid option.");
+//    }
 
 
 //

@@ -1,11 +1,18 @@
+import libraryItem.*;
+import member.Member;
+import member.Student;
+import member.Teacher;
+
 import java.util.Scanner;
-import static helper.HelperMethods.*;
 
 
 public class Main {
 
+    static Scanner in = new Scanner(System.in);
+
     public static void main(String[] args){
-        Scanner in = new Scanner(System.in);
+
+        Library library = new Library();
 
 
 
@@ -26,10 +33,10 @@ public class Main {
             System.out.print(": ");
             int choice = Integer.parseInt(in.nextLine());
             switch(choice){
-//                case 1 -> addItem();
-//                case 2 -> registerMember();
-//                case 3 -> displayItems();
-//                case 4 -> displayMembers();
+                case 1 -> addItem(library);
+                case 2 -> registerMember(library);
+                case 3 -> displayItems(library);
+                case 4 -> displayMembers(library);
 //                case 5 -> borrowItem();
 //                case 6 -> returnItem();
                 case 0 -> {
@@ -40,5 +47,196 @@ public class Main {
             }
         }
 
+    }
+
+    public static boolean addItem(Library library){
+        int choice=0;
+        System.out.print("""
+                1.Book
+                2.Magazine
+                3.Dvd
+                """);
+        do{
+        System.out.print("choose item by number: ");
+        choice = Integer.parseInt(in.nextLine());
+            if(choice>3 || choice<1){
+                System.out.println("Invalid option.");
+            }
+            else{
+                break;
+            }
+        }while (true);
+        int catalogueId;
+        String title;
+        String author;
+        int issue;
+        double duration;
+
+        // validate is very hard without try/catch
+        do{
+            System.out.print("Id: ");
+            catalogueId=Integer.parseInt(in.nextLine());
+            if(catalogueId>0){
+                break;
+            }else {
+                System.out.println("ID must be positive number.");
+            }
+        }while (true);
+
+        do{
+            System.out.print("Title: ");
+            title=in.nextLine();
+            if(title!=null && !title.isBlank()){
+                break;
+            }else {
+                System.out.println("Can't be blank.");
+            }
+        }while (true);
+
+        //System.out.print("Extra detail: ");
+
+        switch (choice) {
+            case 1 -> {
+                do {
+                    System.out.print("Author: ");
+                    author = in.nextLine();
+                    if (author != null && !author.isBlank()) {
+                        break;
+                    } else {
+                        System.out.println("Can't be blank.");
+                    }
+                } while (true);
+                Book book = new Book(catalogueId, title, author);
+                return library.addItem(book);
+            }
+            case 2 -> {
+                do {
+                    System.out.print("Issue: ");
+                    issue = Integer.parseInt(in.nextLine());
+                    if (issue > 0) {
+                        break;
+                    } else {
+                        System.out.println("Issue must be positive number.");
+                    }
+                } while (true);
+                Magazine magazine = new Magazine(catalogueId, title, issue);
+                return library.addItem(magazine);
+            }
+            case 3 -> {
+                do {
+                    System.out.print("Duration: ");
+                    duration = Double.parseDouble(in.nextLine());
+                    if (duration > 0) {
+                        break;
+                    } else {
+                        System.out.println("Duration must be positive number.");
+                    }
+                } while (true);
+                Dvd dvd = new Dvd(catalogueId, title, duration);
+                return library.addItem(dvd);
+            }
+            default -> {
+                return false;
+            }
+        }
+    }
+
+    public static boolean registerMember(Library library){
+        int choice=0;
+        System.out.print("""
+                1.Teacher
+                2.Student
+                """);
+        do{
+            System.out.print("choose item by number: ");
+            choice = Integer.parseInt(in.nextLine());
+            if(choice>2 || choice<1){
+                System.out.println("Invalid option.");
+            }
+            else{
+                break;
+            }
+        }while (true);
+        int memberId;
+        String name;
+        String department;
+        int grade;
+
+        do{
+            System.out.print("Id: ");
+            memberId=Integer.parseInt(in.nextLine());
+            if(memberId>0){
+                break;
+            }else {
+                System.out.println("ID must be positive number.");
+            }
+        }while (true);
+
+        do{
+            System.out.print("Name: ");
+            name=in.nextLine();
+            if(name!=null && !name.isBlank()){
+                break;
+            }else {
+                System.out.println("Can't be blank.");
+            }
+        }while (true);
+        switch (choice) {
+            case 1 -> {
+                do {
+                    System.out.print("Department: ");
+                    department = in.nextLine();
+                    if (department != null && !department.isBlank()) {
+                        break;
+                    } else {
+                        System.out.println("Can't be blank.");
+                    }
+                } while (true);
+                Teacher teacher = new Teacher(memberId, name, department);
+                return library.registerMember(teacher);
+            }
+            case 2 -> {
+                do {
+                    System.out.print("Grade: ");
+                    grade = Integer.parseInt(in.nextLine());
+                    if (grade>1 && grade<=12) {
+                        break;
+                    } else {
+                        System.out.println("Grade from 1 to 12.");
+                    }
+                } while (true);
+                Student student = new Student(memberId, name, grade);
+                return library.registerMember(student);
+            }
+            default -> {
+                chooseDefault();
+                return false;
+            }
+        }
+    }
+
+
+    public static void displayItems(Library library){
+        library.displayItem();
+    }
+
+    public static void displayMembers(Library library){
+        library.displayMember();
+    }
+
+    public static void borrowItem(int memberId, int itemId){
+
+    }
+
+    public static void returnItem(int memberId, int itemId, int daysLate){
+
+    }
+
+    public static void exit(){
+        System.out.println("Goodbye!");
+    }
+
+    public static void chooseDefault(){
+        System.out.println("Invalid option.");
     }
 }
