@@ -48,7 +48,7 @@ The following test cases cover the required borrowing, returning, validation, an
 | 6 | A teacher attempts to borrow a sixth item. | The operation is rejected because the teacher's borrowing limit is 5. | 🟡Pending |
 | 7 | Return a Magazine late. | The Magazine becomes available, the member's borrowed count decreases, and the correct late fee is displayed. | 🟡Pending |
 | 8 | Return a DVD late. | The DVD becomes available, the member's borrowed count decreases, and the correct late fee is displayed. | 🟡Pending |
-| 9 | Enter letters where a number is expected. | The program displays an error message and continues running without crashing. | 🟡Pending |
+| 9 | Enter letters where a number is expected. | The program displays an error message and continues running without crashing. | 🟢Passed |
 | 10 | Attempt to add a duplicate ID or add a record when the array is full. | The new record is rejected and is not stored; existing records remain unchanged. | 🟡Pending |
 
 ## 4. Additional Tests
@@ -56,12 +56,12 @@ The following test cases cover the required borrowing, returning, validation, an
 Additional tests may be performed to verify other validation cases:
 | # | Test Case | Expected Result | Actual Result |
 |---|---|---|---|
-| 11 | Register a member with a blank name. | Registration is rejected, and no member is stored. | 🟡Pending |
-| 12 | Add an item with a blank title. | The item is rejected, and no item is stored. | 🟡Pending |
-| 13 | Enter a negative number of late days when returning an item. | The input is rejected, and the return operation is not completed. | 🟡Pending |
-| 14 | Enter an invalid menu choice. | The program displays an error message and asks for a valid choice. | 🟡Pending |
-| 15 | Search for a non-existing item ID. | The program displays a clear message indicating that the item was not found. | 🟡Pending |
-| 16 | Search for a non-existing member ID. | The program displays a clear message indicating that the member was not found. | 🟡Pending |
+| 11 | Register a member with a blank name. | Registration is rejected, and no member is stored. | 🟢Passed |
+| 12 | Add an item with a blank title. | The item is rejected, and no item is stored. | 🟢Passed |
+| 13 | Enter a negative number of late days when returning an item. | The input is rejected, and the return operation is not completed. | 🟢Passed |
+| 14 | Enter an invalid menu choice. | The program displays an error message and asks for a valid choice. | 🟢Passed |
+| 15 | Search for a non-existing item ID. | The program displays a clear message indicating that the item was not found. | 🟢Passed |
+| 16 | Search for a non-existing member ID. | The program displays a clear message indicating that the member was not found. | 🟢Passed |
 | 17 | Attempt to borrow an item when the member has already reached the borrowing limit. | The operation is rejected, and the item remains available. | 🟡Pending |
 | 18 | Attempt to return an item that is not currently borrowed. | The operation is rejected, and the records remain unchanged. | 🟡Pending |
 | 19 | Attempt to return an item using a valid member ID but an invalid item ID. | The operation is rejected, and no records are changed. | 🟡Pending |
