@@ -39,7 +39,10 @@ public class Main {
                 case 3 -> displayItems(library);
                 case 4 -> displayMembers(library);
                 case 5 -> borrowItem(library);
-                case 6 -> returnItem(library);
+                case 6 -> {
+                    double fee = returnItem(library);
+                    if(fee!=-1) System.out.println("Late fee: "+ fee+ "EGP");
+                }
                 case 0 -> {
                     exit();
                     break menu;
@@ -133,7 +136,7 @@ public class Main {
                 2.Student
                 """);
         do{
-            System.out.print("choose item by number: ");
+            System.out.print("choose Member by number: ");
             choice = readInt(in);
             if(choice>2 || choice<1){
                 System.out.println("Invalid option.");
@@ -171,7 +174,7 @@ public class Main {
                 do {
                     System.out.print("Grade: ");
                     grade = readInt(in);
-                    if (grade>1 && grade<=12) {
+                    if (grade>=1 && grade<=12) {
                         break;
                     } else {
                         System.out.println("Grade from 1 to 12.");

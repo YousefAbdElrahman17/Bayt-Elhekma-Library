@@ -36,7 +36,7 @@ public class HelperMethods {
             if(!input.isBlank()){
                 return input;
             }
-            System.out.println("Can't read blank.");
+            System.out.print("Can't read blank, try again: ");
         }
     }
 
@@ -46,7 +46,7 @@ public class HelperMethods {
             try{
                return Integer.parseInt(in.nextLine());
             }catch(NumberFormatException e){
-                System.out.println("Invalid input, enter a number.");
+                System.out.print("Invalid input, enter a number: ");
             }
         }
     }
@@ -56,7 +56,7 @@ public class HelperMethods {
             try{
                 return Double.parseDouble(in.nextLine());
             }catch(NumberFormatException e){
-                System.out.println("Invalid input, enter a number.");
+                System.out.print("Invalid input, enter a number: ");
             }
         }
     }

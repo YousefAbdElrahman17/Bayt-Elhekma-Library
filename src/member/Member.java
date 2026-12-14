@@ -55,7 +55,7 @@ public abstract class Member {
     }
 
     public String getSummary(){
-        return "Type: "+typeName+ " ID: "+membershipId+ " Name: "+name+ " Extra detail: "+getExtraDetail()+ " Items held: "+itemsHeld;
+        return "Type: "+typeName+ "  ID: "+membershipId+ "  Name: "+name+ "  Extra detail: "+getExtraDetail()+ "  Items held: "+itemsHeld;
     }
 
     public abstract String getExtraDetail();

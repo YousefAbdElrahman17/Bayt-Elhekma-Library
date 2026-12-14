@@ -200,6 +200,7 @@ public class Library {
         }
 
         member.removeBorrowed();
+
         return item.calcLateFee(daysLate);
     }
 

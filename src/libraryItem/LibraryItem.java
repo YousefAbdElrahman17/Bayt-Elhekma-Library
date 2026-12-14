@@ -65,7 +65,7 @@ public abstract class LibraryItem {
 
 
     public String getSummary(){
-        return "Type: "+typeName+ " ID: "+catalogueId+ " Title: "+title+ " Extra detail: "+getExtraDetail()+ " Availability/BorrowedBy: "+currentBorrowerId;
+        return "Type: "+typeName+ "  ID: "+catalogueId+ "  Title: "+title+ "  Extra detail: "+getExtraDetail()+ "  Availability/BorrowedBy: "+currentBorrowerId;
     }
 
     public abstract String getExtraDetail();
