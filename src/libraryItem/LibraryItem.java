@@ -47,8 +47,9 @@ public abstract class LibraryItem {
     public boolean borrowBy(int memberId){
         if(isAvailable()) {
             currentBorrowerId = memberId;
+            return true;
         }
-        return isAvailable();
+        return false;
     }
 
     public boolean returnBy(int memberId){
